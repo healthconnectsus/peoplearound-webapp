@@ -32,13 +32,13 @@ export type FlyerStyle = {
 export const FLYER_STYLES: Record<FlyerStyleKey, FlyerStyle> = {
   teal: {
     key: "teal",
-    label: "Teal",
+    label: "Slate",
     hint: "The site's own colour",
     paper: "#ffffff",
-    ink: "#0b1f1f",
-    accent: "#008282",
+    ink: "#1d2733",
+    accent: "#4e7b87",
     accentInk: "#ffffff",
-    muted: "#4b5f5f",
+    muted: "#4b5a66",
   },
   sunrise: {
     key: "sunrise",

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BRAND_MARK } from "@/lib/brand";
+import { BRAND_MARK, BRAND_MARK_DARK } from "@/lib/brand";
 import type { CSSProperties } from "react";
 import {
   CalendarDays,
@@ -38,6 +38,8 @@ const NAV_ITEMS: {
       current. Six rails, six samples along the logo's gradient, so the
       rail is the logo read top to bottom. The label stays plain text. */
   iconHex: string;
+  /** The same colour, lifted for a dark page. */
+  iconHexDark: string;
 }[] = [
   {
     href: "/people",
@@ -46,6 +48,7 @@ const NAV_ITEMS: {
     count: "people",
     title: "Neighbors in your community",
     iconHex: BRAND_MARK.people,
+    iconHexDark: BRAND_MARK_DARK.people,
   },
   {
     href: "/events",
@@ -54,6 +57,7 @@ const NAV_ITEMS: {
     count: "events",
     title: "Events you said you're coming to",
     iconHex: BRAND_MARK.events,
+    iconHexDark: BRAND_MARK_DARK.events,
   },
   {
     href: "/offers",
@@ -62,6 +66,7 @@ const NAV_ITEMS: {
     count: "offers",
     title: "Things you've offered",
     iconHex: BRAND_MARK.offers,
+    iconHexDark: BRAND_MARK_DARK.offers,
   },
   {
     href: "/ideas",
@@ -70,6 +75,7 @@ const NAV_ITEMS: {
     count: "ideas",
     title: "Ideas you started, plus teams you joined",
     iconHex: BRAND_MARK.projects,
+    iconHexDark: BRAND_MARK_DARK.projects,
   },
   {
     href: "/faves",
@@ -78,12 +84,14 @@ const NAV_ITEMS: {
     count: "faves",
     title: "Ideas your neighbors have starred",
     iconHex: BRAND_MARK.faves,
+    iconHexDark: BRAND_MARK_DARK.faves,
   },
   {
     href: "/explore",
     label: "Explore",
     icon: Compass,
     iconHex: BRAND_MARK.community,
+    iconHexDark: BRAND_MARK_DARK.community,
   },
 ];
 
@@ -134,13 +142,14 @@ export function Sidebar({
                 <Icon
                   className={`h-[22px] w-[22px] shrink-0 transition-colors ${
                     active
-                      ? ""
-                      : "text-slate-500 group-hover:[color:var(--icon)] dark:text-white/60"
+                      ? "[color:var(--icon)] dark:[color:var(--icon-dark)]"
+                      : "text-slate-500 group-hover:[color:var(--icon)] dark:text-white/60 dark:group-hover:[color:var(--icon-dark)]"
                   }`}
                   style={
-                    active
-                      ? { color: item.iconHex }
-                      : ({ "--icon": item.iconHex } as CSSProperties)
+                    {
+                      "--icon": item.iconHex,
+                      "--icon-dark": item.iconHexDark,
+                    } as CSSProperties
                   }
                   strokeWidth={active ? 2.25 : 1.75}
                   aria-hidden

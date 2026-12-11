@@ -18,8 +18,8 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 // The teal lobe of the mark (see globals.css --color-pa-brand).
-const BRAND = "#008282";
-const DEEPER = "#006969";
+const BRAND = "#4e7b87";
+const DEEPER = "#2e4359";
 
 export default function OpengraphImage() {
   return new ImageResponse(
