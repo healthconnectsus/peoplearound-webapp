@@ -13,6 +13,7 @@ import { categoryMeta, STATE_META, timeAgo } from "@/lib/projects";
 import { versionLabel, BUILD_TIME } from "@/lib/version";
 import { signIn, signUp, signInWithMagicLink } from "./actions";
 import { AutoLocate } from "./AutoLocate";
+import { SparkBox } from "@/components/SparkBox";
 import { JsonLd, organizationLd } from "@/components/JsonLd";
 
 /**
@@ -152,8 +153,8 @@ export default async function LoginPage({
 
         <header className="relative mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4">
           {/* eslint-disable-next-line @next/next/no-img-element -- static SVG */}
-          <img src="/logo-dark.svg" alt="Peoplearound" className="h-16 w-auto sm:h-28" />
-          <nav className="flex items-center gap-2">
+          <img src="/logo-dark.svg" alt="Peoplearound" className="h-12 w-auto sm:h-28" />
+          <nav className="flex shrink-0 items-center gap-1 whitespace-nowrap sm:gap-2">
             <a
               href="#join"
               className="rounded-full px-4 py-2 text-sm font-bold text-white transition-colors hover:bg-white/10"
@@ -169,10 +170,23 @@ export default async function LoginPage({
           </nav>
         </header>
 
-        <div className="relative mx-auto flex max-w-md flex-col px-4 pb-12 pt-4 lg:pb-16">
+        <div className="relative mx-auto grid max-w-5xl items-start gap-5 px-4 pb-12 pt-4 lg:grid-cols-[1.25fr_1fr] lg:pb-16">
+              {/* Show, then ask: a stranger gets their own idea built before
+                  anybody mentions an account (0083). Not for someone who is
+                  in the middle of signing in to get somewhere. */}
+              {!returnTo && !error && !message ? (
+                <div className="rounded-2xl bg-white p-6 shadow-xl dark:bg-zinc-900">
+                  <SparkBox
+                    label="What do you wish existed on your street?"
+                    hint="Say it in one sentence. See the whole thing planned in ten seconds, no account needed."
+                  />
+                </div>
+              ) : null}
               <div
                 id="join"
-                className="rounded-2xl bg-white p-6 shadow-xl dark:bg-zinc-900"
+                className={`w-full rounded-2xl bg-white p-6 shadow-xl dark:bg-zinc-900 ${
+                  returnTo || error || message ? "mx-auto max-w-md lg:col-span-2" : ""
+                }`}
               >
                 <h1 className="text-center text-xl font-semibold tracking-tight">
                   Do something with people around you

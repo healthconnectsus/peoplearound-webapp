@@ -7,6 +7,33 @@ added automatically by `npm run ship` (see `scripts/ship.mjs`).
 
 <!-- New entries go directly below this line. -->
 
+### 2026-12-16 — Spark, Ask and Credits: type one sentence, even signed out, and get a whole proposed project back (story, first day, jobs, flyer, message) that one tap makes real or a link hands to an organizer; the search bar answers plain sentences and says why each result fits; finishing a project rolls its credits. Also: the Post menu now covers the page instead of showing the map through it, search reaches phones, and the email confirm link only ever leads back to this site. Migration 0083
+
+- `docs/ARCHITECTURE.md`
+- `scripts/smoke.mjs`
+- `src/app/api/ask/route.ts`
+- `src/app/auth/confirm/route.ts`
+- `src/app/explore/AskAnswer.tsx`
+- `src/app/explore/page.tsx`
+- `src/app/globals.css`
+- `src/app/login/page.tsx`
+- `src/app/page.tsx`
+- `src/app/privacy/page.tsx`
+- `src/app/projects/[id]/credits/CreditsReel.tsx`
+- `src/app/projects/[id]/credits/page.tsx`
+- `src/app/projects/[id]/page.tsx`
+- `src/app/projects/actions.ts`
+- `src/app/spark/[token]/opengraph-image.tsx`
+- `src/app/spark/[token]/page.tsx`
+- `src/app/spark/actions.ts`
+- `src/components/PostChooser.tsx`
+- `src/components/SparkBox.tsx`
+- `src/components/TopBar.tsx`
+- `src/lib/spark.ts`
+- `src/lib/supabase/proxy.ts`
+- `supabase/migrations/0083_sparks.sql`
+
+
 ### 2026-12-11 — Logo v13: the new heart and joined-up lettering, traced to vector from the supplied artwork, with the mark smaller and closer to the words. Navy-charcoal ink (light) / off-white (dark), the heart's navy end lifted on dark pages. Icon and PWA icons rebuilt (heart clear of the tile corners). The site's palette follows the mark: primary #4e7b87 (its slate teal at AA, 4.66:1), navy/slate/sage/lime tokens and gradient, six rail colours sampled along the heart with lifted dark-mode twins, share cards, weekly email, browser-bar colour and the flyers' default look
 
 - `public/apple-icon.png`

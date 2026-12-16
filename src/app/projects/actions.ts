@@ -191,11 +191,19 @@ export async function setProjectState(formData: FormData) {
     redirect(`/projects/${projectId}`);
   }
 
-  await supabase.from("projects").update({ state: next }).eq("id", projectId);
+  const { error } = await supabase
+    .from("projects")
+    .update({ state: next })
+    .eq("id", projectId);
 
   revalidatePath(`/projects/${projectId}`);
   revalidatePath("/");
-  redirect(`/projects/${projectId}`);
+  // Finishing something deserves more than a changed label: roll the credits.
+  redirect(
+    next === "completed" && !error
+      ? `/projects/${projectId}/credits`
+      : `/projects/${projectId}`,
+  );
 }
 
 export async function deleteProject(formData: FormData) {

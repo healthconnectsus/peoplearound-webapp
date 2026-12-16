@@ -136,7 +136,7 @@ function TopBarFrame({ children }: { children: React.ReactNode }) {
             <input
               type="search"
               name="q"
-              placeholder="Search Peoplearound"
+              placeholder="Search, or say what you feel like doing"
               className="w-full rounded-full border border-slate-300 bg-white py-2 pl-11 pr-4 text-sm outline-none transition-colors placeholder:text-black/40 focus:border-pa-brand dark:border-slate-600 dark:bg-zinc-900 dark:placeholder:text-white/40"
             />
           </label>

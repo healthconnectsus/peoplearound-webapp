@@ -533,6 +533,34 @@ card), the assistant writes the flyer's words, and the sheet prints.
   page or a flyer, and a project with a date, three stars or a teammate and
   no flyer is told to make one.
 
+## Sparks, Ask and Credits
+
+Three features for the first minute, the search box and the last day
+(migration 0083). None of them added a button to the frame.
+
+- **Spark** (`src/lib/spark.ts`, `/spark/<token>`). One sentence becomes a
+  whole proposed project: story, first get-together, jobs, flyer, message.
+  It works signed out, because a stranger should see their own idea built
+  before being asked for an account, and because an organizer can be sent
+  their page instead of pitched it (docs/GETTING_TO_THREE.md). Nothing is
+  published until someone presses "Keep it"; `claim_spark()` then creates
+  everything in one transaction, as them, and the first to keep it owns it.
+  The table has no policies at all: the server reads it by random token.
+  Strangers spend our money here, so `reserve_spark()` takes the slot before
+  the assistant is called: 5 a day per address, 200 a day for all strangers,
+  20 a day per member. The flyer's code points at the spark and follows it to
+  the project's public page once that is published.
+- **Ask** (`/api/ask`). Three words or more in the search bar are treated as
+  a wish. The assistant sees only what row-level security lets this person
+  see, with no names, and answers with ids from that list, each checked. It
+  is a POST the page makes once per tab, so a prefetch or a reload never
+  costs anything (40 a day, `consume_ask_credit`). When nothing fits, the
+  wish is already one sentence, and a spark box is waiting with it.
+- **Credits** (`/projects/<id>/credits`). Finishing a project rolls its
+  credits: the team, and every confirmed deed beside the name of who did it,
+  in the order it happened. Read as the viewer, so names appear only to
+  people who could already see them on the project page.
+
 ## Security & privacy posture
 
 - Auth via Supabase Auth (email/magic-link today; phone + verified neighborhood later).

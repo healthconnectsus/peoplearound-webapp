@@ -14,7 +14,10 @@ export async function GET(request: NextRequest) {
   const token_hash = searchParams.get("token_hash");
   const type = searchParams.get("type") as EmailOtpType | null;
   const code = searchParams.get("code");
-  const next = searchParams.get("next") ?? "/";
+  // Internal paths only, the same rule as the sign-in form: anything else
+  // would let a crafted link borrow our address to send people elsewhere.
+  const raw = searchParams.get("next") ?? "/";
+  const next = /^\/(?![\/\\])[^\\\s]*$/.test(raw) ? raw : "/";
 
   const supabase = await createClient();
 

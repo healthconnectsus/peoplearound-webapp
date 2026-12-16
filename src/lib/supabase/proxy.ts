@@ -152,6 +152,9 @@ export async function updateSession(request: NextRequest) {
     // A published project (migration 0082) — the page a flyer's QR points
     // at, its share card and its QR image. Same rule: counts, never names.
     path.startsWith("/p/") ||
+    // A spark (migration 0083): a proposed project at an unguessable address,
+    // made by a stranger before signing up or sent to one.
+    path.startsWith("/spark/") ||
     // Local visual galleries; the pages themselves 404 in production.
     (process.env.NODE_ENV !== "production" && path.startsWith("/dev"));
 

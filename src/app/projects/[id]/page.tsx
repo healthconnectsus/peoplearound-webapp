@@ -437,6 +437,15 @@ async function ProjectDetail({
           />
         </div>
 
+        {project.state === "completed" ? (
+          <Link
+            href={`/projects/${project.id}/credits`}
+            className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-pa-navy px-5 py-3.5 font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            <span aria-hidden>▶</span> Roll the credits
+          </Link>
+        ) : null}
+
         {/* The photographer's name travels with the photo (0039) — the
             Unsplash guidelines require credit wherever it's displayed,
             and this page is where it's displayed biggest. */}

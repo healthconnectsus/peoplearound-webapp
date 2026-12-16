@@ -182,6 +182,13 @@ try {
     const ok = check(res.status === 404, "/p/<code>/qr (signed out)", `expected 404, got HTTP ${res.status} ${res.headers.get("location") ?? ""}`);
     console.log(`  ${ok ? "✓" : "✗"} ${"/p/NOPE0000/qr  (signed out → 404)".padEnd(48)}`);
   }
+  // --- a spark is public too, and strangers cannot spend the assistant's money on search
+  {
+    const { res } = await load("/spark/AAAAAAAAAAAAAAAAAAAAAA/opengraph-image", null);
+    const asked = await fetch(BASE + "/api/ask", { method: "POST", body: "{}", redirect: "manual" });
+    const ok = check(res.status === 404 && asked.status !== 200, "/spark/<token> public, /api/ask closed (signed out)", `got ${res.status} and ${asked.status}`);
+    console.log(`  ${ok ? "✓" : "✗"} ${"/spark/… public, /api/ask closed  (signed out)".padEnd(48)}`);
+  }
 } catch (e) {
   failures.push(`the test itself failed: ${e?.message ?? e}`);
 } finally {

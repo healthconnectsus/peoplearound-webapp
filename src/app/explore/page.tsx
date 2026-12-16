@@ -34,6 +34,7 @@ import {
   isWithinDays,
 } from "@/lib/projects";
 import { versionLabel } from "@/lib/version";
+import { AskAnswer } from "./AskAnswer";
 
 export const metadata = { title: "Explore communities" };
 
@@ -191,6 +192,8 @@ async function ExplorePage({
 
   // Top-bar search: a simple contains-match over title and description.
   const query = q?.trim().toLowerCase() ?? "";
+  // Three words or more reads as a wish, not a keyword: answer it (/api/ask).
+  const asked = query.split(/\s+/).length >= 3 && query.length >= 8;
 
   // One row per community: its numbers, a glimpse of what's happening inside,
   // and whether you're already in. Filtered by kind and by the search box —
@@ -217,8 +220,9 @@ async function ExplorePage({
       };
     })
     .filter((c) => (kind ? (c.kind ?? "other") === kind : true))
+    // A sentence is answered above; only a keyword narrows this list.
     .filter((c) =>
-      query
+      query && !asked
         ? `${c.name} ${c.city ?? ""} ${c.description ?? ""}`
             .toLowerCase()
             .includes(query)
@@ -354,7 +358,23 @@ async function ExplorePage({
               </p>
             </div>
 
-            {query ? (
+            {/* The top bar is desktop-only; on a phone the search lives here. */}
+            <form action="/explore" className="mb-5 lg:hidden">
+              <input
+                type="search"
+                name="q"
+                defaultValue={q ?? ""}
+                placeholder="Search, or say what you feel like doing"
+                aria-label="Search Peoplearound"
+                className="w-full rounded-full border border-slate-300 bg-white px-5 py-2.5 text-base outline-none focus:border-pa-brand dark:border-slate-600 dark:bg-zinc-900"
+              />
+            </form>
+
+            {asked ? <AskAnswer key={q} q={q!.trim()} /> : null}
+
+            {query &&
+            (!asked ||
+              visible.length + matchedEvents.length + matchedOffers.length + matchedPeople.length > 0) ? (
               <p className="mb-5 rounded-xl border border-emerald-600/20 bg-emerald-50/70 px-4 py-2.5 text-sm dark:border-emerald-500/25 dark:bg-emerald-950/20">
                 {visible.length +
                   matchedEvents.length +

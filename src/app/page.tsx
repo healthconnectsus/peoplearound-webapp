@@ -16,6 +16,17 @@ import { currentUser } from "@/lib/auth";
  * impression. Explore (src/app/explore/page.tsx) still exists, one rail tap
  * away, for browsing your city and beyond.
  */
+/**
+ * Where the front door leads: back to the spark someone was keeping when
+ * they signed up (migration 0083), to a clan invitation, or home.
+ */
+async function onward(): Promise<string> {
+  const store = await cookies();
+  const spark = store.get("pa-spark")?.value ?? "";
+  if (/^[A-Za-z0-9_-]{22}$/.test(spark)) return `/spark/${spark}`;
+  return store.get("pa-clan") ? "/clans" : "/people";
+}
+
 export default async function Root() {
   const supabase = await createClient();
   const user = await currentUser();
@@ -115,10 +126,10 @@ export default async function Root() {
           { community_id: claimId, user_id: user.id },
           { onConflict: "community_id,user_id", ignoreDuplicates: true },
         );
-      redirect((await cookies()).get('pa-clan') ? '/clans' : '/people');
+      redirect(await onward());
     }
     redirect("/neighborhood");
   }
 
-  redirect((await cookies()).get('pa-clan') ? '/clans' : '/people');
+  redirect(await onward());
 }

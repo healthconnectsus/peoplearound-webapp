@@ -143,7 +143,11 @@ export default function PrivacyPage() {
           on Vercel; the weekly digest is sent through Resend; map tiles come
           from Mapbox and OpenStreetMap. Cover-photo suggestions come from
           Unsplash. Idea shaping, if you use it, sends the text you typed to
-          an AI provider to structure it.
+          an AI provider to structure it. The same goes for the sentence you
+          type to have a project planned for you, and for a question you type
+          into the search bar, which is sent with the projects and events you
+          can already see and never with anyone&rsquo;s name. A planned project
+          nobody keeps is deleted after 60 days.
         </p>
         <p>
           None of them are sent your data to use for their own purposes, and

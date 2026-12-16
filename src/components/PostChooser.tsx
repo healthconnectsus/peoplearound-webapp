@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
   CalendarDays,
@@ -11,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useOverlay } from "@/components/useOverlay";
+import { SparkBox } from "@/components/SparkBox";
 
 /**
  * The one "post" action, and the five doors behind it.
@@ -79,7 +81,9 @@ export function PostChooser({
   useOverlay(open, onClose);
   if (!open) return null;
 
-  return (
+  // Rendered on the body, not where the button is: the rail is a layer of its
+  // own, and from inside it no z-index can climb over the map and the cards.
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -103,7 +107,18 @@ export function PostChooser({
           Everything here is done with the people around you.
         </p>
 
-        <ul className="mt-8 flex flex-col gap-3">
+        {/* The fastest door: no choosing, just the sentence (0083). */}
+        <div className="mt-8">
+          <SparkBox
+            label="Say it in one sentence"
+            hint="You get the whole plan back: the story, a first day, who does what, and a flyer."
+          />
+        </div>
+
+        <p className="mt-10 text-sm font-medium text-black/60 dark:text-white/60">
+          Or pick a door
+        </p>
+        <ul className="mt-3 flex flex-col gap-3">
           {DOORS.map((d) => {
             const Icon = d.icon;
             return (
@@ -132,7 +147,8 @@ export function PostChooser({
           })}
         </ul>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
