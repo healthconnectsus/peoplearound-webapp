@@ -23,6 +23,9 @@ export default function robots(): MetadataRoute.Robots {
           "/login",
           "/start",
           "/privacy",
+          "/terms",
+          "/child-safety",
+          "/delete-account",
           "/city",
           "/city/",
           // Published events. These exist to be found — by a neighbor

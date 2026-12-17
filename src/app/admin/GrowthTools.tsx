@@ -13,6 +13,7 @@ export async function GrowthTools() {
   return <section className="mt-8 space-y-5 rounded-2xl border border-slate-300 p-5 dark:border-slate-600">
     <h2 className="text-lg font-bold">Cities and residents</h2>
     <Link href="/admin/activity" className="text-sm underline">Inspect a user or community’s activity →</Link>
+    <Link href="/admin/reports" className="text-sm underline">Reports from the apps and the website →</Link>
     <form action={createAdminCity} className="flex flex-wrap gap-2">
       <input required name="city" placeholder="City (include state)" aria-label="New city" maxLength={80} className={input} />
       <input required name="community" placeholder="Unique community name" aria-label="Community name" maxLength={80} className={input} />

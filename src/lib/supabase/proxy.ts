@@ -107,6 +107,12 @@ export async function updateSession(request: NextRequest) {
     // Privacy has to be readable by the people deciding whether to join —
     // a privacy page behind a sign-up wall is worth nothing.
     path === "/privacy" ||
+    // The same for the rules, the child safety standards and how to delete
+    // an account: app stores link to all three, and the deletion page is for
+    // people who may no longer be able to sign in at all.
+    path === "/terms" ||
+    path === "/child-safety" ||
+    path === "/delete-account" ||
     // City pages exist to be handed to partners and press; they publish
     // counts only (migration 0043) and name nobody.
     path === "/city" ||
