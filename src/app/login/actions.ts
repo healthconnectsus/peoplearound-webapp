@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -17,6 +17,14 @@ import { createClient } from "@/lib/supabase/server";
 function safeNext(formData: FormData): string {
   const raw = String(formData.get("next") ?? "").trim().slice(0, 300);
   return /^\/(?!\/)[A-Za-z0-9\-._~!$&'()*+,;=:@%/?#]*$/.test(raw) ? raw : "/";
+}
+
+/** Remembered for an hour, in case the emailed link returns without it. */
+async function rememberNext(next: string) {
+  if (next === "/") return;
+  (await cookies()).set("pa-next", next, {
+    path: "/", maxAge: 3600, sameSite: "lax", httpOnly: true,
+  });
 }
 
 function back(params: Record<string, string>, next = "/"): never {
@@ -70,6 +78,7 @@ export async function signUp(formData: FormData) {
   });
 
   if (error) back({ error: error.message }, next);
+  await rememberNext(next);
   back({ message: "Check your email to confirm your account." }, next);
 }
 
@@ -88,6 +97,7 @@ export async function signInWithMagicLink(formData: FormData) {
   });
 
   if (error) back({ error: error.message }, next);
+  await rememberNext(next);
   back({ message: "Check your email for the magic sign-in link." }, next);
 }
 

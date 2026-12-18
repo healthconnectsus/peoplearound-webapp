@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { buildCsp, cspHeaderName } from "@/lib/csp";
 import { verifiedClaims } from "@/lib/supabase/claims";
 import { printedCode, whereToSend } from "@/lib/qr";
+import { SITE_URL } from "@/lib/site";
 
 /**
  * Refreshes the Supabase auth session on every request and enforces route
@@ -15,6 +16,26 @@ import { printedCode, whereToSend } from "@/lib/qr";
  * headers — Next reads it from there and stamps every script it emits.
  */
 export async function updateSession(request: NextRequest) {
+  // An emailed sign-in or confirmation link can come back to another of this
+  // site's addresses than the one it was asked from (the auth service falls
+  // back to its own Site URL when it does not recognise the one requested).
+  // The browser's half of the handshake, a cookie, lives on the address the
+  // person was using, so the code is worthless here: hand it over there.
+  {
+    const here = request.nextUrl;
+    const home = new URL(SITE_URL);
+    const host = request.headers.get("host");
+    if (
+      process.env.NODE_ENV === "production" &&
+      host && host !== home.host &&
+      here.searchParams.has("code") &&
+      (here.pathname === "/" || here.pathname === "/auth/confirm") &&
+      !request.cookies.getAll().some((c) => c.name.includes("-auth-token-code-verifier"))
+    ) {
+      return NextResponse.redirect(new URL(`/auth/confirm${here.search}`, home), 307);
+    }
+  }
+
   // Unpredictable and single-use. crypto.randomUUID is available in both the
   // edge and node runtimes.
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
@@ -111,6 +132,8 @@ export async function updateSession(request: NextRequest) {
     // who uninstalled the app has no session.
     path === "/terms" ||
     path === "/delete-account" ||
+    // Someone who cannot sign in is, by definition, signed out.
+    path === "/reset-password" ||
     // City pages exist to be handed to partners and press; they publish
     // counts only (migration 0043) and name nobody.
     path === "/city" ||

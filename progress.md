@@ -7,6 +7,21 @@ added automatically by `npm run ship` (see `scripts/ship.mjs`).
 
 <!-- New entries go directly below this line. -->
 
+### 2026-12-18 — Emailed sign-in and confirmation links work on peoplearound.com: a link that comes back to the old vercel.app address is handed to the real one, and the site remembers where the person was going. New: set or reset a password (/reset-password, /settings/password), which the app needs. A confirmation opened from the app's email is acknowledged on the front page
+
+- `docs/ARCHITECTURE.md`
+- `scripts/smoke.mjs`
+- `src/app/auth/confirm/route.ts`
+- `src/app/login/Confirmed.tsx`
+- `src/app/login/actions.ts`
+- `src/app/login/page.tsx`
+- `src/app/reset-password/actions.ts`
+- `src/app/reset-password/page.tsx`
+- `src/app/settings/password/actions.ts`
+- `src/app/settings/password/page.tsx`
+- `src/lib/supabase/proxy.ts`
+
+
 ### 2026-12-18 — Safety for the app and the site: report anything, block anyone (enforced in the database, so the website honors it too), terms with child-safety rules, a public account-deletion page, and a report queue in admin. Deleting an account now also removes its photos from storage. The app can call Ask and Spark with its own session. Migration 0084
 
 - `docs/ARCHITECTURE.md`

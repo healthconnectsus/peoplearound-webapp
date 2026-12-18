@@ -16,17 +16,24 @@ export async function GET(request: NextRequest) {
   const code = searchParams.get("code");
   // Internal paths only, the same rule as the sign-in form: anything else
   // would let a crafted link borrow our address to send people elsewhere.
-  const raw = searchParams.get("next") ?? "/";
+  // A link that came back without its own directions (see the proxy) falls
+  // back on where the form that asked for it said to go.
+  const raw = searchParams.get("next") ?? request.cookies.get("pa-next")?.value ?? "/";
   const next = /^\/(?![\/\\])[^\\\s]*$/.test(raw) ? raw : "/";
 
   const supabase = await createClient();
+  const arrived = () => {
+    const res = NextResponse.redirect(new URL(next, request.url));
+    res.cookies.delete("pa-next");
+    return res;
+  };
 
   if (token_hash && type) {
     const { error } = await supabase.auth.verifyOtp({ type, token_hash });
-    if (!error) return NextResponse.redirect(new URL(next, request.url));
+    if (!error) return arrived();
   } else if (code) {
     const { error } = await supabase.auth.exchangeCodeForSession(code);
-    if (!error) return NextResponse.redirect(new URL(next, request.url));
+    if (!error) return arrived();
   }
 
   return NextResponse.redirect(new URL("/auth/auth-code-error", request.url));

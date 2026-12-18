@@ -14,6 +14,7 @@ import { versionLabel, BUILD_TIME } from "@/lib/version";
 import { signIn, signUp, signInWithMagicLink } from "./actions";
 import { AutoLocate } from "./AutoLocate";
 import { SparkBox } from "@/components/SparkBox";
+import { Confirmed } from "./Confirmed";
 import { JsonLd, organizationLd } from "@/components/JsonLd";
 
 /**
@@ -192,6 +193,7 @@ export default async function LoginPage({
                   Do something with people around you
                 </h1>
 
+                <Confirmed />
                 {error ? (
                   <p className="mt-4 rounded-md border border-red-300 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
                     {error}
@@ -236,6 +238,9 @@ export default async function LoginPage({
                   >
                     Continue
                   </button>
+                  <Link href="/reset-password" className="-mt-1 self-end text-xs text-black/55 underline underline-offset-2 dark:text-white/55">
+                    Forgot your password, or never set one?
+                  </Link>
                   <button
                     formAction={signUp}
                     className="rounded-lg border border-slate-400 px-4 py-2.5 text-sm font-medium transition-colors hover:bg-black/5 dark:border-slate-400 dark:hover:bg-white/10"
