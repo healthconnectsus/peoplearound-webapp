@@ -157,7 +157,7 @@ try {
 
   // --- the doors a stranger uses
   console.log("");
-  for (const path of ["/login", "/start", "/privacy", "/city", "/qr/1", "/robots.txt", "/sitemap.xml", "/manifest.webmanifest"]) {
+  for (const path of ["/login", "/start", "/privacy", "/terms", "/delete-account", "/city", "/qr/1", "/robots.txt", "/sitemap.xml", "/manifest.webmanifest"]) {
     const { res, ms } = await load(path, null);
     const ok = check(res.status === 200, `${path} (signed out)`, `HTTP ${res.status}`);
     console.log(`  ${ok ? "✓" : "✗"} ${(path + "  (signed out)").padEnd(48)} ${String(ms).padStart(5)}ms${ok ? "" : `   HTTP ${res.status}`}`);

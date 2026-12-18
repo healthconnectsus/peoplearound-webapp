@@ -2,12 +2,13 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
+import { deletePerson } from "@/lib/delete-person";
 
 /**
  * Permanently deletes the CALLER'S OWN account. The auth user row is removed
  * via the admin API; every foreign key cascades from there (profile →
- * projects, stars, memberships, contributions, attestations, rsvps, …).
+ * projects, stars, memberships, contributions, attestations, rsvps, …),
+ * and the photos in storage are removed with it.
  * Only ever operates on the authenticated session's own user id.
  */
 export async function deleteAccount() {
@@ -17,15 +18,7 @@ export async function deleteAccount() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const admin = createAdminClient();
-  if (!admin) {
-    redirect(
-      `/profile?error=${encodeURIComponent("Account deletion isn't configured on this server.")}`,
-    );
-  }
-
-  const { error } = await admin.auth.admin.deleteUser(user.id);
-  if (error) {
+  if (!(await deletePerson(user.id))) {
     redirect(
       `/profile?error=${encodeURIComponent("Couldn't delete the account — please try again.")}`,
     );

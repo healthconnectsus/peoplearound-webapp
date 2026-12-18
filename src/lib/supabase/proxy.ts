@@ -107,6 +107,10 @@ export async function updateSession(request: NextRequest) {
     // Privacy has to be readable by the people deciding whether to join —
     // a privacy page behind a sign-up wall is worth nothing.
     path === "/privacy" ||
+    // The rules, and the way out: the app store links to both, and a person
+    // who uninstalled the app has no session.
+    path === "/terms" ||
+    path === "/delete-account" ||
     // City pages exist to be handed to partners and press; they publish
     // counts only (migration 0043) and name nobody.
     path === "/city" ||
@@ -132,6 +136,10 @@ export async function updateSession(request: NextRequest) {
     // calls with a 401. Left out of this list, the proxy answered the app
     // with a redirect to the login page — a 200 with HTML in it.
     path === "/api/shape-idea" ||
+    path === "/api/ask" ||
+    path === "/api/delete-account" ||
+    // Signed in or not, like the form it mirrors; capped in the database.
+    path === "/api/spark" ||
     // The browser posts CSP violations here before any session exists, and
     // does so for logged-out pages too. It stores nothing and answers 204.
     path === "/api/csp-report" ||

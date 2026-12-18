@@ -68,6 +68,15 @@ export default function PrivacyPage() {
         </p>
       </Section>
 
+      <Section title="In the app">
+        <p>
+          The phone app uses the same account and stores the same things. Your
+          sign-in and an unfinished idea stay on the phone until you sign out.
+          It never asks for your location, your contacts or your microphone, and
+          it contains no advertising and no tracking.
+        </p>
+      </Section>
+
       <Section title="What it never stores">
         <p>
           <strong>Your home address.</strong> It is never asked for and there
@@ -113,6 +122,11 @@ export default function PrivacyPage() {
           impact score and your project analytics are yours alone; there is no
           leaderboard and no comparison between neighbors.
         </p>
+        <p>
+          When you report something, our team sees the report, who sent it and
+          the words you reported. The person you reported is not told, and
+          neither is anyone you block.
+        </p>
       </Section>
 
       <Section title="Taking your data, or ending it">
@@ -133,7 +147,13 @@ export default function PrivacyPage() {
           </Link>
           . Deletion is immediate and cascades: your projects, posts, stars,
           messages and photos go with it. It cannot be undone, and there is no
-          grace period in which we quietly keep a copy.
+          grace period in which we quietly keep a copy. One exception: if
+          someone reported something you wrote, the reported words are kept,
+          without your account, so the decision can be reviewed. You can also{" "}
+          <Link href="/delete-account" className="underline underline-offset-2">
+            delete it without opening the app
+          </Link>
+          .
         </p>
       </Section>
 

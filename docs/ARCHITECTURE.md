@@ -580,3 +580,11 @@ Three features for the first minute, the search box and the last day
 - **Sign-up CAPTCHA** (Cloudflare Turnstile) is wired end to end — login forms render the widget when `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is set, server actions forward the token, and `scripts/configure-captcha.mjs` enables verification in Supabase auth once `TURNSTILE_SECRET_KEY` exists.
 - No monetization data paths exist in MVP (no marketplace, no checkout, no advertiser pipelines).
 - Photos and user content will live in Supabase Storage, access-scoped to neighborhood.
+
+## Safety: report, block, terms (0084)
+
+- **Blocking is row-level security.** Restrictive policies on projects, offers, updates and messages hide what a blocked person wrote; messages, new chats and join requests are refused in both directions. No page has to remember it.
+- **Reports** go in through `report_content()` (it copies the words as they were), ring the bell of every admin, and are decided in `/admin` (`Reports.tsx`, `reportActions.ts`). Only the app has report and block buttons so far; the website keeps its project flag.
+- **Terms** live at `/terms` (18+). The app records agreement in `terms_acceptances`; change `VERSION` there and `TERMS_VERSION` in the app together.
+- **Deleting an account** always goes through `src/lib/delete-person.ts`, which empties the person's storage folders before the rows cascade. `/delete-account` is public because Google Play requires it.
+- **API routes the app calls** (`/api/ask`, `/api/spark`, `/api/shape-idea`, `/api/delete-account`) identify the caller with `src/lib/supabase/caller.ts` and are listed as public in the proxy; each answers 401 itself.

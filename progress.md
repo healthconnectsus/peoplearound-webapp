@@ -7,6 +7,32 @@ added automatically by `npm run ship` (see `scripts/ship.mjs`).
 
 <!-- New entries go directly below this line. -->
 
+### 2026-12-18 — Safety for the app and the site: report anything, block anyone (enforced in the database, so the website honors it too), terms with child-safety rules, a public account-deletion page, and a report queue in admin. Deleting an account now also removes its photos from storage. The app can call Ask and Spark with its own session. Migration 0084
+
+- `docs/ARCHITECTURE.md`
+- `scripts/smoke.mjs`
+- `src/app/admin/Reports.tsx`
+- `src/app/admin/page.tsx`
+- `src/app/admin/reportActions.ts`
+- `src/app/api/ask/route.ts`
+- `src/app/api/delete-account/route.ts`
+- `src/app/api/shape-idea/route.ts`
+- `src/app/api/spark/route.ts`
+- `src/app/delete-account/page.tsx`
+- `src/app/login/page.tsx`
+- `src/app/privacy/page.tsx`
+- `src/app/profile/actions.ts`
+- `src/app/robots.ts`
+- `src/app/sitemap.ts`
+- `src/app/spark/actions.ts`
+- `src/app/terms/page.tsx`
+- `src/lib/delete-person.ts`
+- `src/lib/spark-light.ts`
+- `src/lib/supabase/caller.ts`
+- `src/lib/supabase/proxy.ts`
+- `supabase/migrations/0084_safety.sql`
+
+
 ### 2026-12-16 — Spark, Ask and Credits: type one sentence, even signed out, and get a whole proposed project back (story, first day, jobs, flyer, message) that one tap makes real or a link hands to an organizer; the search bar answers plain sentences and says why each result fits; finishing a project rolls its credits. Also: the Post menu now covers the page instead of showing the map through it, search reaches phones, and the email confirm link only ever leads back to this site. Migration 0083
 
 - `docs/ARCHITECTURE.md`

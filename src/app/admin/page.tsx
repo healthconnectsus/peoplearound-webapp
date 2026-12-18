@@ -13,6 +13,7 @@ import { EventImports } from "./EventImports";
 import { GrowthTools } from './GrowthTools';
 import { CalendarSources } from './CalendarSources';
 import { QrCodes } from './QrCodes';
+import { Reports } from './Reports';
 import {
   archiveProject,
   deleteCommunity,
@@ -144,6 +145,9 @@ async function AdminPage({
         ) : null}
 
         {message ? <p role="status" className="mt-4 rounded-md border border-emerald-300 p-3 text-sm">{message}</p> : null}
+
+        {/* First, because somebody may be waiting on it. */}
+        <Reports />
 
         <EventImports />
         <GrowthTools />

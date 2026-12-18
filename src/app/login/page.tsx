@@ -242,6 +242,11 @@ export default async function LoginPage({
                   >
                     Create account
                   </button>
+                  <p className="text-center text-xs text-black/50 dark:text-white/50">
+                    By creating an account you agree to the{" "}
+                    <Link href="/terms" className="underline underline-offset-2">terms</Link>{" "}
+                    and say that you are 18 or older.
+                  </p>
                 </form>
 
                 <div className="my-4 flex items-center gap-3 text-xs text-black/40 dark:text-white/40">
@@ -445,6 +450,11 @@ export default async function LoginPage({
               <li>
                 <Link href="/privacy" className="hover:underline">
                   Privacy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:underline">
+                  Terms
                 </Link>
               </li>
               <li>

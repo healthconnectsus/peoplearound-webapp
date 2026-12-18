@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { callerOf } from "@/lib/supabase/caller";
 import { aiConfigured, generateJson, type JsonSchema } from "@/lib/ai";
 import { categoryMeta, formatEventTime, HELP_META, type HelpKind } from "@/lib/projects";
 
@@ -46,8 +46,7 @@ const SYSTEM = `You help a person find something to do with their neighbors. You
 type Candidate = { id: string; href: string; emoji: string; title: string; meta: string; line: string };
 
 export async function POST(request: Request) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const { supabase, user } = await callerOf(request);
   if (!user) return NextResponse.json({ error: "signed-out" }, { status: 401 });
   if (!aiConfigured()) return NextResponse.json({ error: "unavailable" }, { status: 503 });
 
